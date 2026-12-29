@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "career"
+version = "0.1.0"
+description = "Career Development Agent CLI: workspace, checks, routing, gates and KPI reports."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.0.0",
+    "ruff==0.17.4",
+]
+
+[tool.setuptools]
+packages = ["career"]
+
+[tool.setuptools.package-data]
+career = ["slop_words.txt", "skills.txt", "demo_resume.txt", "demo_job.txt"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

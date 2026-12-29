@@ -1,0 +1,102 @@
+# Skills that `career match` looks for (UC-20): display name, then optional aliases, separated by |
+# =Word matches only that exact capitalisation. ~Name is a display name only and is never matched.
+# Do not add a word that is also ordinary English without = (React, Swift, Bash, Excel). Never add Go, R or Spark on their own.
+
+# Languages
+Python
+SQL
+Java
+JavaScript|JS
+TypeScript
+C++
+C#|CSharp
+Golang
+Kotlin
+~Swift|=Swift
+Scala
+PHP
+Ruby on Rails
+MATLAB
+Shell scripting|Bash scripting|Bash script|Bash scripts|=Bash
+PowerShell
+HTML|HTML5
+CSS|CSS3
+
+# Web and APIs
+Node.js|NodeJS
+React.js|ReactJS|React JS|=React
+React Native
+Next.js|NextJS
+Vue.js|VueJS
+Angular|AngularJS
+Django
+FastAPI
+Spring Boot
+.NET|dotnet
+ASP.NET
+REST API|REST APIs|RESTful
+GraphQL
+gRPC
+Microservices
+
+# Cloud and operations
+AWS|Amazon Web Services
+Azure
+GCP|Google Cloud
+Docker
+Kubernetes|k8s
+Terraform
+Ansible
+Jenkins
+GitHub Actions
+GitLab
+CI/CD|CICD
+Git
+Linux
+Grafana
+
+# Data and AI
+PostgreSQL|Postgres
+MySQL
+SQL Server|MSSQL
+MongoDB
+Redis
+Elasticsearch
+Kafka
+Apache Spark|PySpark
+Apache Airflow
+BigQuery
+Databricks
+NumPy
+PyTorch
+TensorFlow
+scikit-learn|sklearn
+Machine learning
+Deep learning
+Computer vision
+NLP|Natural language processing
+LLM|LLMs|Large language model|Large language models
+Data analysis|Data analytics
+Data visualization|Data visualisation
+Power BI|PowerBI
+Tableau
+Microsoft Excel|MS Excel|=Excel
+
+# Work skills
+Project management
+Product management
+Stakeholder management
+Business analysis
+Financial modeling|Financial modelling
+Technical writing
+Public speaking
+Customer service
+Unit testing
+Scrum
+Kanban
+Jira
+Figma
+Photoshop
+Salesforce
+Google Analytics
+SEO|Search engine optimization|Search engine optimisation

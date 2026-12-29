@@ -1,0 +1,1 @@
+We need Python, SQL, Docker, Kubernetes, AWS, React and Git.
