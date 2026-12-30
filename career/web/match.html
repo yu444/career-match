@@ -23,6 +23,7 @@
   body { margin: 0 auto; max-width: 40rem; padding: 1rem; background: var(--page); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
   h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; }
   h2 { font-size: 1.125rem; margin: 1.25rem 0 .5rem; }
+  h3 { font-size: 1rem; margin: .75rem 0 .5rem; }
   p { margin: .5rem 0; }
   ul { list-style: none; margin: 0; padding: 0; }
   .promise { font-size: 1.125rem; }
@@ -244,6 +245,44 @@ function matchLines(resume, job) {
     "missing: " + (missing.map((skill) => skill.name).join(", ") || "none"),
   ];
 }
+
+function wordsRegex(words) {
+  return new RegExp(`(^|[^${LETTER}])(?:${words.join("|").replace(/ /g, SPACE + "+")})(?![${LETTER}])`, "iu");
+}
+
+const NICE = wordsRegex(["nice to have", "nice-to-have", "good to have", "good-to-have", "preferred", "a plus", "bonus",
+  "desirable", "advantageous"]);
+const MUST = wordsRegex(["must", "required", "requirements"]);
+
+function groups(resume, job) {
+  const lines = job.split("\n");
+  const lineAt = lines.flatMap((line, i) => Array(line.length + 1).fill(i));
+  // For each skill, the first and last line of every place it appears; a name can wrap over a line end.
+  const places = SKILLS.map((names) => names.filter((field) => !field.startsWith("~")).flatMap((field) => {
+    const { source, flags } = fieldRegex(field);
+    return [...job.matchAll(new RegExp(source, flags + "g"))]
+      .map((hit) => [lineAt[hit.index + hit[1].length], lineAt[hit.index + hit[0].length - 1]]);
+  }));
+  const skillLines = new Set(places.flat(2));
+  let section = false;
+  const niceLine = lines.map((line, i) => {
+    const marked = NICE.test(line);
+    if (skillLines.has(i)) return section || marked;
+    if (marked) section = true;
+    else if (line.trim().endsWith(":") || MUST.test(line)) section = false;
+    return section;
+  });
+  const niceNames = new Set(SKILLS
+    .filter((names, i) => places[i].every((ends) => ends.some((line) => niceLine[line])))
+    .map((names) => names[0].replace(/^[=~]+/, "")));
+  const { have, missing } = summary(resume, job);
+  const names = missing.map((skill) => skill.name);
+  const pick = (nice) => ({
+    have: have.filter((name) => niceNames.has(name) === nice),
+    missing: names.filter((name) => niceNames.has(name) === nice),
+  });
+  return { must: pick(false), nice: pick(true) };
+}
 </script>
 <script>
 const resume = document.getElementById("resume");
@@ -258,24 +297,18 @@ function add(parent, tag, text, className) {
   return element;
 }
 
-function show(match) {
-  if (!match.total) {
-    add(result, "p", "No listed skills found in the job description.");
-    return;
-  }
-  add(result, "p", `${match.pct}%`, "score");
-  add(result, "p", `${match.found} of ${match.total} skills`, "count");
-  add(result, "h2", "You have");
-  if (match.have.length) {
+function showPart(have, missing, heading) {
+  add(result, heading, "You have");
+  if (have.length) {
     const chips = add(result, "ul", "", "chips");
-    for (const name of match.have) add(chips, "li", name, "chip have");
+    for (const name of have) add(chips, "li", name, "chip have");
   } else {
     add(result, "p", "none");
   }
-  add(result, "h2", "Missing");
-  if (match.missing.length) {
+  add(result, heading, "Missing");
+  if (missing.length) {
     const rows = add(result, "ul", "", "rows");
-    for (const skill of match.missing) {
+    for (const skill of missing) {
       const row = add(rows, "li", "");
       add(row, "span", skill.name, "chip miss");
       add(row, "p", skill.step);
@@ -285,10 +318,31 @@ function show(match) {
   }
 }
 
+function show(match, parts) {
+  if (!match.total) {
+    add(result, "p", "No listed skills found in the job description.");
+    return;
+  }
+  add(result, "p", `${match.pct}%`, "score");
+  add(result, "p", `${match.found} of ${match.total} skill words matched. This is not a fit score.`, "count");
+  if (!parts.nice.have.length && !parts.nice.missing.length) {
+    showPart(match.have, match.missing, "h2");
+    return;
+  }
+  for (const [title, part] of [["Must-have skills", parts.must], ["Nice-to-have skills", parts.nice]]) {
+    add(result, "h2", title);
+    if (part.have.length || part.missing.length) {
+      showPart(part.have, match.missing.filter((skill) => part.missing.includes(skill.name)), "h3");
+    } else {
+      add(result, "p", "none");
+    }
+  }
+}
+
 function compare() {
   result.textContent = "";
   if (resume.value.trim() && job.value.trim()) {
-    show(summary(resume.value, job.value));
+    show(summary(resume.value, job.value), groups(resume.value, job.value));
   } else {
     add(result, "p", "Paste both your resume and the job description.");
   }

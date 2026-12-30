@@ -238,11 +238,11 @@ def test_pii_scans_csv_as_text_and_any_suffix_case(tmp_path: Path, capsys: pytes
     assert "jane" not in out
 
     ws = w1(tmp_path / "suffix")
-    (ws / "outputs" / "UPPER.MD").write_text("+65 9123 4567\n", encoding="utf-8", newline="")
+    (ws / "outputs" / "UPPER.MD").write_text("+44 20 7946 0958\n", encoding="utf-8", newline="")
     code, out = check(ws, "pii", capsys)
     assert code == 1
     assert "outputs/UPPER.MD:1: pii phone" in out.splitlines()
-    assert "9123" not in out
+    assert "7946" not in out
 
 
 def test_pii_compensation_in_state_file(tmp_path: Path) -> None:
@@ -255,11 +255,11 @@ def test_pii_compensation_in_state_file(tmp_path: Path) -> None:
 def test_pii_in_job_posting_warns_not_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """A posting with recruiter contact details only warns; no check fails on it."""
     ws = w1(tmp_path)
-    (ws / "inbox" / "jds" / "a.txt").write_text("Recruiter +65 9123 4567\n", encoding="utf-8", newline="")
+    (ws / "inbox" / "jds" / "a.txt").write_text("Recruiter +44 20 7946 0958\n", encoding="utf-8", newline="")
     code, out = check(ws, "pii", capsys)
     assert code == 0
     assert "warning inbox/jds/a.txt:1: pii phone" in out.splitlines()
-    assert "9123" not in out
+    assert "7946" not in out
     assert out.splitlines()[-1] == "ok"
     for name in ("evidence", "state", "opportunities", "prep", "offer", "feedback"):
         assert not any("inbox/jds" in error for error in commands.CHECKS[name](ws))

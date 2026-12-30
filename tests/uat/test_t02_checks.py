@@ -224,11 +224,11 @@ def test_tc_37_pii_ok_on_w1(tmp_path: Path, _) -> None:
 def test_tc_38_phone_reported_without_value(tmp_path: Path, _) -> None:
     """TC-38 phone reported without value"""
     ws = w1(tmp_path)
-    n = append(ws / "06_feedback_log.md", "Call me on +65 9123 4567")
+    n = append(ws / "06_feedback_log.md", "Call me on +44 20 7946 0958")
     result = check(tmp_path, "pii")
     assert result.returncode == 1
     assert f"06_feedback_log.md:{n}: pii phone" in result.stdout
-    assert "9123" not in result.stdout + result.stderr
+    assert "7946" not in result.stdout + result.stderr
 
 
 @pytest.mark.parametrize("_", [None], ids=["TC-39 email reported without value"])
@@ -374,11 +374,11 @@ def test_tc_141_no_offer_row_ok(tmp_path: Path, _) -> None:
 def test_tc_161_pii_in_inbox_and_csv(tmp_path: Path, _) -> None:
     """TC-161 recruiter contact in a posting only warns; csv pii still fails."""
     ws = w1(tmp_path)
-    (ws / "inbox" / "jds" / "a.txt").write_text("Recruiter +65 9123 4567\n", encoding="utf-8")
+    (ws / "inbox" / "jds" / "a.txt").write_text("Recruiter +44 20 7946 0958\n", encoding="utf-8")
     result = check(tmp_path, "pii")
     assert result.returncode == 0, result.stdout
     assert "warning inbox/jds/a.txt:1: pii phone" in result.stdout
-    assert "9123" not in result.stdout
+    assert "7946" not in result.stdout
     (ws / "inbox" / "jds" / "a.txt").unlink()
     write_csv(ws, csv_row(skill_reason="contact jane@example.com"))
     result = check(tmp_path, "pii")

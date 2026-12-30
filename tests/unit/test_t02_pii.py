@@ -10,11 +10,11 @@ NAMES = {name for name, _ in pii.PATTERNS}
 
 
 def test_scan_phone_intl() -> None:
-    assert pii.scan("call +65 9123 4567") == [(1, "phone")]
-    assert pii.scan("+6591234567") == [(1, "phone")]
+    assert pii.scan("call +44 20 7946 0958") == [(1, "phone")]
+    assert pii.scan("+12125550142") == [(1, "phone")]
 
 
-@pytest.mark.parametrize("text", ["9123 4567", "(415) 555-1234", "415-555-1234"])
+@pytest.mark.parametrize("text", ["6000 0000", "(212) 555-0142", "212-555-0142"])
 def test_scan_phone_sg_local_and_us(text: str) -> None:
     assert pii.scan(text) == [(1, "phone")]
 
@@ -35,7 +35,7 @@ def test_scan_home_address() -> None:
 
 
 @pytest.mark.parametrize(
-    "text", ["+65 9123 4567", "jane@example.com", "S1234567D", "123-45-6789", "my home address"]
+    "text", ["+44 20 7946 0958", "jane@example.com", "S1234567D", "123-45-6789", "my home address"]
 )
 def test_scan_never_returns_value(text: str) -> None:
     for line, name in pii.scan(text):
@@ -72,7 +72,7 @@ def test_scan_placeholder_exempt_ignores_surrounding_whitespace() -> None:
 def test_scan_reports_each_pattern_once_per_line() -> None:
     """A line with two matches of one pattern yields one entry for that name."""
     assert pii.scan("jane@example.com and joe@example.com") == [(1, "email")]
-    assert pii.scan("jane@example.com, +65 9123 4567") == [(1, "phone"), (1, "email")]
+    assert pii.scan("jane@example.com, +44 20 7946 0958") == [(1, "phone"), (1, "email")]
 
 
 def test_scan_patterns_are_case_sensitive_except_home_address() -> None:

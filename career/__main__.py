@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from career import EXIT_ENV, EXIT_USAGE, NetError, NotInitialised, UsageError, __version__, commands, hints
+from career import EXIT_ENV, EXIT_USAGE, NetError, NotInitialised, UsageError, __version__, commands, fetch, hints
 from career import ws as ws_mod
 
 
@@ -45,6 +45,8 @@ def _parser() -> argparse.ArgumentParser:
     ats.add_argument("--what", action="append", default=[], help="keep postings whose title contains this text")
     ats.add_argument("--workspace", default=argparse.SUPPRESS)
     adzuna = fetch_sources.add_parser("adzuna", help="fetch one Adzuna results page")
+    adzuna.add_argument("--country", required=True, type=str.lower, choices=fetch.COUNTRIES,
+                        help="country to search, upper or lower case; there is no default")
     adzuna.add_argument("--what", required=True, help="job title words, e.g. \"ai engineer\"")
     adzuna.add_argument("--where", required=True, help="place, e.g. berlin")
     adzuna.add_argument("--workspace", default=argparse.SUPPRESS)
@@ -103,7 +105,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "targets":
             return commands.cmd_targets(workspace)
         if args.command == "fetch":
-            return commands.cmd_fetch(workspace, args.source, getattr(args, "what", None), getattr(args, "where", None))
+            return commands.cmd_fetch(workspace, args.source, getattr(args, "what", None), getattr(args, "where", None),
+                                      getattr(args, "country", ""))
         if args.command == "import":
             return commands.cmd_import(workspace)
         if args.command == "gate":

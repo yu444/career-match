@@ -35,7 +35,10 @@ VENDORS: dict[str, tuple[str, str]] = {
     "ashby": ("https://api.ashbyhq.com", "/posting-api/job-board/{token}"),
 }
 ADZUNA_BASE = "https://api.adzuna.com"
-ADZUNA_PATH = "/v1/api/jobs/sg/search/1"
+COUNTRIES: tuple[str, ...] = (
+    "at", "au", "be", "br", "ca", "ch", "de", "es", "fr", "gb", "in", "it", "mx", "nl", "nz", "pl", "sg", "us", "za",
+)
+ADZUNA_PATH = "/v1/api/jobs/{country}/search/1"
 ADZUNA_DEFAULT_CAP = 50
 COUNT_FILE = ".adzuna_count"
 
@@ -240,7 +243,7 @@ def _read_counter(path: Path) -> int:
     return count_value
 
 
-def fetch_adzuna(ws: Path, what: str, where: str) -> Result:
+def fetch_adzuna(ws: Path, country: str, what: str, where: str) -> Result:
     """Fetch one Adzuna results page under a daily cap (UC-08)."""
     app_id = os.environ.get("ADZUNA_APP_ID", "")
     app_key = os.environ.get("ADZUNA_APP_KEY", "")
@@ -279,7 +282,7 @@ def fetch_adzuna(ws: Path, what: str, where: str) -> Result:
         }
     )
     try:
-        data = json.loads(net.fetch(base.rstrip("/") + ADZUNA_PATH + "?" + query))
+        data = json.loads(net.fetch(base.rstrip("/") + ADZUNA_PATH.format(country=country) + "?" + query))
         postings = [
             (
                 str(result["id"]),

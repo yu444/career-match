@@ -270,7 +270,7 @@ def test_kpi3_gap_without_arrow_ignored(ws: Path) -> None:
 
 
 def test_tc147_comp_uplift(ws: Path) -> None:
-    """TC-147 An EUR 150000 offer over a 100000-140000 baseline is 25.0%."""
+    """TC-147 A EUR 150000 offer over a 100000-140000 baseline is 25.0%."""
     set_compensation(ws, "EUR 100000-140000")
     fb(ws, [(date(2026, 11, 1), jid(1), "offer", "EUR 150000")])
     assert line(ws, 4) == "KPI-4 Compensation uplift: 25.0% (n=1)"

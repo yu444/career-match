@@ -14,7 +14,7 @@ from career import ws as ws_mod
 
 TODAY = date(2026, 12, 7)
 GREENHOUSE_PATH = "/v1/boards/acme/jobs"
-ADZUNA_PATH = "/v1/api/jobs/sg/search/1"
+ADZUNA_PATH = "/v1/api/jobs/de/search/1"
 
 
 @pytest.fixture(autouse=True)
@@ -369,7 +369,7 @@ def test_adzuna_saves(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(3, 0, [])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(3, 0, [])
 
     files = saved_files(ws)
     assert [path.name for path in files] == ["adzuna-acme-pte-1.md", "adzuna-acme-pte-2.md", "adzuna-acme-pte-3.md"]
@@ -395,7 +395,7 @@ def test_adzuna_keys_missing(
     ws = make_ws(tmp_path)
 
     with pytest.raises(NetError):
-        fetch.fetch_adzuna(ws, "data", "Berlin")
+        fetch.fetch_adzuna(ws, "de", "data", "Berlin")
 
     assert fake.urls == []
     assert not (ws / fetch.COUNT_FILE).exists()
@@ -409,10 +409,10 @@ def test_adzuna_cap(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(1, 0, [])
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(0, 1, [])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(1, 0, [])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(0, 1, [])
     with pytest.raises(NetError) as excinfo:
-        fetch.fetch_adzuna(ws, "data", "Berlin")
+        fetch.fetch_adzuna(ws, "de", "data", "Berlin")
     assert str(excinfo.value) == "daily cap reached (2)"
     assert len(fake.urls) == 2
     assert json.loads((ws / fetch.COUNT_FILE).read_text(encoding="utf-8"))["count"] == 2
@@ -427,7 +427,7 @@ def test_adzuna_cap_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     ws = make_ws(tmp_path)
 
     with pytest.raises(NetError):
-        fetch.fetch_adzuna(ws, "data", "Berlin")
+        fetch.fetch_adzuna(ws, "de", "data", "Berlin")
     assert fake.urls == []
 
 
@@ -441,7 +441,7 @@ def test_adzuna_cap_invalid(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cap
     ws = make_ws(tmp_path)
 
     with pytest.raises(NetError):
-        fetch.fetch_adzuna(ws, "data", "Berlin")
+        fetch.fetch_adzuna(ws, "de", "data", "Berlin")
     assert fake.urls == []
 
 
@@ -453,7 +453,7 @@ def test_adzuna_new_day_resets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     ws = make_ws(tmp_path)
     ws_mod.atomic_write(ws / fetch.COUNT_FILE, '{"date":"2026-12-06","count":50}')
 
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(1, 0, [])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(1, 0, [])
     assert (ws / fetch.COUNT_FILE).read_text(encoding="utf-8") == '{"date":"2026-12-07","count":1}'
 
 
@@ -466,7 +466,7 @@ def test_adzuna_malformed_counter(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     ws_mod.atomic_write(ws / fetch.COUNT_FILE, "nope")
 
     with pytest.raises(NetError):
-        fetch.fetch_adzuna(ws, "data", "Berlin")
+        fetch.fetch_adzuna(ws, "de", "data", "Berlin")
     assert fake.urls == []
 
 
@@ -483,9 +483,9 @@ def test_tc74_count_written_before_request(tmp_path: Path, monkeypatch: pytest.M
     fake = FakeFetch({ADZUNA_PATH: NetError("HTTP 500")}, on_call=on_call)
     monkeypatch.setattr(fetch.net, "fetch", fake)
 
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(0, 0, ["adzuna: HTTP 500"])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(0, 0, ["adzuna: HTTP 500"])
     assert seen == [1]
-    assert commands.cmd_fetch(ws, "adzuna", "data", "Berlin") == 3
+    assert commands.cmd_fetch(ws, "adzuna", "data", "Berlin", "de") == 3
 
 
 def test_adzuna_key_not_leaked(
@@ -497,9 +497,9 @@ def test_adzuna_key_not_leaked(
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    assert commands.cmd_fetch(ws, "adzuna", "data", "Berlin") == 3
+    assert commands.cmd_fetch(ws, "adzuna", "data", "Berlin", "de") == 3
     captured = capsys.readouterr()
-    result = fetch.fetch_adzuna(ws, "data", "Berlin")
+    result = fetch.fetch_adzuna(ws, "de", "data", "Berlin")
     blobs = [captured.out, captured.err, " ".join(result.failed)]
     blobs.extend(path.read_text(encoding="utf-8", errors="replace") for path in ws.rglob("*") if path.is_file())
     for blob in blobs:
@@ -514,7 +514,7 @@ def test_adzuna_url_query(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> No
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    fetch.fetch_adzuna(ws, "data engineer", "Berlin")
+    fetch.fetch_adzuna(ws, "de", "data engineer", "Berlin")
 
     parts = urllib.parse.urlsplit(fake.urls[0])
     assert parts.path == ADZUNA_PATH
@@ -533,7 +533,7 @@ def test_adzuna_missing_company(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(1, 0, [])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(1, 0, [])
     assert [path.name for path in saved_files(ws)] == ["adzuna-unknown-x1.md"]
 
 
@@ -551,7 +551,7 @@ def test_adzuna_unexpected_shape(
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(0, 0, ["adzuna: unexpected response"])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(0, 0, ["adzuna: unexpected response"])
     assert saved_files(ws) == []
 
 
@@ -629,9 +629,9 @@ def test_adzuna_fetch_base_trailing_slash(
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    fetch.fetch_adzuna(ws, "data", "Berlin")
+    fetch.fetch_adzuna(ws, "de", "data", "Berlin")
 
-    assert fake.urls[0].startswith("http://127.0.0.1:9/v1/api/jobs/sg/search/1?")
+    assert fake.urls[0].startswith("http://127.0.0.1:9/v1/api/jobs/de/search/1?")
 
 
 def test_adzuna_counter_bool_malformed(
@@ -645,7 +645,7 @@ def test_adzuna_counter_bool_malformed(
     ws_mod.atomic_write(ws / fetch.COUNT_FILE, '{"date":"2026-12-07","count":true}')
 
     with pytest.raises(NetError):
-        fetch.fetch_adzuna(ws, "data", "Berlin")
+        fetch.fetch_adzuna(ws, "de", "data", "Berlin")
     assert fake.urls == []
 
 
@@ -658,5 +658,5 @@ def test_adzuna_null_company_uses_unknown(
     monkeypatch.setattr(fetch.net, "fetch", fake)
     ws = make_ws(tmp_path)
 
-    assert fetch.fetch_adzuna(ws, "data", "Berlin") == fetch.Result(1, 0, [])
+    assert fetch.fetch_adzuna(ws, "de", "data", "Berlin") == fetch.Result(1, 0, [])
     assert [path.name for path in saved_files(ws)] == ["adzuna-unknown-x1.md"]

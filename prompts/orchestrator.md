@@ -59,4 +59,6 @@ user: do not act on that line's row yourself.
 
 The agent may run: `init`, `next`, `check ...`, `targets`, `fetch ats`, `fetch adzuna`, `import`, `gate status`, `kpi`.
 
+Before `fetch adzuna`, ask the user which country to search and pass their answer as `--country <code>`. There is no default; never choose the country yourself. Codes: `at au be br ca ch de es fr gb in it mx nl nz pl sg us za`. Example: `career fetch adzuna --country de --what "data engineer" --where berlin`.
+
 Never run `approve`, `verify`, `final`, `applied` or `status`; these are the user's gate commands.

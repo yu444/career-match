@@ -106,11 +106,11 @@ def cmd_next(ws: Path, research: bool) -> int:
 
 
 def cmd_fetch(ws: Path, source: str, what: str | list[str] | None = None,
-              where: str | list[str] | None = None) -> int:
+              where: str | list[str] | None = None, country: str = "") -> int:
     """Fetch postings from the ATS boards or Adzuna and print the counts (UC-07, UC-08).
 
     For ``ats``, ``what`` and ``where`` are the repeatable filter lists (UC-07 Filters);
-    for ``adzuna`` they are the single query strings.
+    for ``adzuna`` they are the single query strings and ``country`` is the Adzuna code (UC-08).
     """
     ws_mod.require_init(ws)
     filtering = False
@@ -126,7 +126,7 @@ def cmd_fetch(ws: Path, source: str, what: str | list[str] | None = None,
         filtering = bool(where_list or what_list)
         result = fetch.fetch_ats(ws, where_list, what_list)
     else:
-        result = fetch.fetch_adzuna(ws, str(what or ""), str(where or ""))
+        result = fetch.fetch_adzuna(ws, country, str(what or ""), str(where or ""))
     for entry in result.failed:
         print(f"failed {entry}")
     line = f"saved {result.saved}, skipped {result.skipped}, failed {len(result.failed)}"

@@ -280,7 +280,7 @@ def test_tc102_generalised_missing(tmp_path: Path) -> None:
 
 def test_tc104_header_pii(tmp_path: Path) -> None:
     """TC-104 real contact header fails check 4."""
-    setup_d(tmp_path, resume=resume(header="Jane Doe | j@x.com | 9123"))
+    setup_d(tmp_path, resume=resume(header="Jane Doe | j@x.com | 0142"))
     result = run(tmp_path, "check", "draft", "j1")
     assert result.returncode == 1
     assert "resume.md:1: check 4" in result.stdout.splitlines()
@@ -381,9 +381,9 @@ def test_tc116_interview(tmp_path: Path) -> None:
 def test_tc117_offer(tmp_path: Path) -> None:
     """TC-117 INTERVIEW to OFFER with amount."""
     ws = interview(tmp_path)
-    ok(tmp_path, "status", "j1", "OFFER", "--amount", "EUR 60000")
+    ok(tmp_path, "status", "j1", "OFFER", "--amount", "EUR 160000")
     assert status(ws) == "OFFER"
-    assert "| 2026-12-07 | j1 | offer | EUR 60000 |" in feedback_rows(ws)
+    assert "| 2026-12-07 | j1 | offer | EUR 160000 |" in feedback_rows(ws)
 
 
 def test_tc118_offer_needs_amount(tmp_path: Path) -> None:
@@ -401,7 +401,7 @@ def test_tc119_rejected(tmp_path: Path, start: str) -> None:
     if start != "APPLIED":
         ok(tmp_path, "status", "j1", "INTERVIEW")
     if start == "OFFER":
-        ok(tmp_path, "status", "j1", "OFFER", "--amount", "EUR 60000")
+        ok(tmp_path, "status", "j1", "OFFER", "--amount", "EUR 160000")
     ok(tmp_path, "status", "j1", "REJECTED")
     assert status(ws) == "REJECTED"
     assert "| 2026-12-07 | j1 | rejected | |" in feedback_rows(ws)
@@ -448,7 +448,7 @@ def test_tc167_withdrawn_early(tmp_path: Path, start: str) -> None:
     """TC-167 WITHDRAWN from SCORED, NEW and OFFER."""
     if start == "OFFER":
         ws = interview(tmp_path)
-        ok(tmp_path, "status", "j1", "OFFER", "--amount", "EUR 60000")
+        ok(tmp_path, "status", "j1", "OFFER", "--amount", "EUR 160000")
     else:
         ws = w1(tmp_path, csv_row("j1", start))
     ok(tmp_path, "status", "j1", "WITHDRAWN")

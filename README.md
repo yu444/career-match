@@ -10,7 +10,7 @@ stays on your device.
    `career/web/match.html`.
 3. Tap **Try a sample**, then paste your own resume and a job ad.
 
-<img src="screenshot.png" width="320" alt="A sample result: 57%, 4 of 7 skills, chips for skills you have and skills missing">
+<img src="screenshot.png" width="320" alt="A sample result: 57%, 4 of 7 skill words matched, chips for skills you have and skills missing">
 
 ## Or use it in a terminal
 
@@ -50,6 +50,9 @@ account: do not paste your resume there).
 
 `career` also keeps a job search in plain files on your computer: found roles, your decisions, resume drafts and
 interview notes. Start with `python -m career init`, then `python -m career next`. The writing is done by an AI agent
-that follows `prompts/orchestrator.md`; every application is submitted by you.
+that follows `prompts/orchestrator.md`.
+
+The second half needs an AI agent that can read files and run commands, such as Claude Code with your own Claude
+subscription or Anthropic API key. You check and submit every application yourself.
 
 The only network calls are job-board fetches you ask for (Greenhouse, Lever, Ashby, Adzuna).

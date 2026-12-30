@@ -222,7 +222,7 @@ def test_buttons_flow() -> None:
     message = [["p", "", EMPTY_MESSAGE, []]]
     sample_tree = [
         ["p", "score", "57%", []],
-        ["p", "count", "4 of 7 skills", []],
+        ["p", "count", "4 of 7 skill words matched. This is not a fit score.", []],
         ["h2", "", "You have", []],
         ["ul", "chips", "", [["li", "chip have", name, []] for name in ["Python", "SQL", "Docker", "Git"]]],
         ["h2", "", "Missing", []],
@@ -246,7 +246,7 @@ def test_buttons_flow() -> None:
     ]
     own_tree = [
         ["p", "score", "50%", []],
-        ["p", "count", "1 of 2 skills", []],
+        ["p", "count", "1 of 2 skill words matched. This is not a fit score.", []],
         ["h2", "", "You have", []],
         ["ul", "chips", "", [["li", "chip have", "Java", []]]],
         ["h2", "", "Missing", []],
@@ -322,7 +322,7 @@ def test_empty_groups_show_none() -> None:
     out = _run_page(steps)
     assert out[0] == [
         ["p", "score", "0%", []],
-        ["p", "count", "0 of 1 skills", []],
+        ["p", "count", "0 of 1 skill words matched. This is not a fit score.", []],
         ["h2", "", "You have", []],
         ["p", "", "none", []],
         ["h2", "", "Missing", []],
@@ -345,7 +345,7 @@ def test_empty_groups_show_none() -> None:
     ]
     assert out[1] == [
         ["p", "score", "100%", []],
-        ["p", "count", "1 of 1 skills", []],
+        ["p", "count", "1 of 1 skill words matched. This is not a fit score.", []],
         ["h2", "", "You have", []],
         ["ul", "chips", "", [["li", "chip have", "Python", []]]],
         ["h2", "", "Missing", []],
