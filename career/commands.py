@@ -277,16 +277,24 @@ def cmd_status(
     return 0
 
 
-def cmd_match(resume: str | None, job: str | None, demo: bool = False) -> int:
+def cmd_match(resume: str | None, job: str | None, demo: bool = False, paste: bool = False) -> int:
     """Compare a resume with one job description's listed skills (UC-20); writes nothing."""
-    if demo:
-        if resume is not None or job is not None:
-            raise UsageError("match --demo takes no files. For your own files: career match <resume> <job>")
-        resume, job = str(match.DEMO_RESUME), str(match.DEMO_JOB)
-    elif resume is None or job is None:
-        raise UsageError("match needs two files: career match <resume> <job>. To see a sample: career match --demo")
-    resume_text = match.read_text(resume)
-    job_text = match.read_text(job)
+    if paste:
+        if demo or resume is not None or job is not None:
+            raise UsageError("match --paste takes no files and no --demo. Use it alone: career match --paste")
+        resume_text, job_text = match.read_pasted()
+    else:
+        if demo:
+            if resume is not None or job is not None:
+                raise UsageError("match --demo takes no files. For your own files: career match <resume> <job>")
+            resume, job = str(match.DEMO_RESUME), str(match.DEMO_JOB)
+        elif resume is None or job is None:
+            raise UsageError(
+                "match needs two files: career match <resume> <job>. "
+                "To paste the texts instead: career match --paste. To see a sample: career match --demo"
+            )
+        resume_text = match.read_text(resume)
+        job_text = match.read_text(job)
     skills = match.load_skills()
     wanted = match.find(job_text, skills)
     named = set(match.find(resume_text, skills))

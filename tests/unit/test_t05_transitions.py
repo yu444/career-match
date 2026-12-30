@@ -268,7 +268,7 @@ DISALLOWED = [
 def test_set_status_allowed(tmp_path: Path, source: str, target: str) -> None:
     ws = filled(tmp_path)
     set_row_status(ws, source)
-    amount = "SGD 160000" if target == "OFFER" else None
+    amount = "EUR 60000" if target == "OFFER" else None
     transitions.set_status(ws, "j1", target, amount)
     result = csvdb.read_rows(ws)[0]
     assert result["status"] == target
@@ -283,7 +283,7 @@ def test_set_status_allowed(tmp_path: Path, source: str, target: str) -> None:
 def test_set_status_disallowed(tmp_path: Path, source: str, target: str) -> None:
     ws = filled(tmp_path)
     set_row_status(ws, source)
-    amount = "SGD 160000" if target == "OFFER" else None
+    amount = "EUR 60000" if target == "OFFER" else None
     before = snapshot(ws)
     with pytest.raises(UsageError):
         transitions.set_status(ws, "j1", target, amount)
@@ -303,8 +303,8 @@ def test_offer_bad_amount(tmp_path: Path, amount: str | None) -> None:
 def test_offer_amount_ok(tmp_path: Path) -> None:
     ws = filled(tmp_path)
     set_row_status(ws, "INTERVIEW")
-    transitions.set_status(ws, "j1", "OFFER", "SGD 160000")
-    assert feedback.rows(ws)[0]["detail"] == "SGD 160000"
+    transitions.set_status(ws, "j1", "OFFER", "EUR 60000")
+    assert feedback.rows(ws)[0]["detail"] == "EUR 60000"
 
 
 def test_amount_with_other_status(tmp_path: Path) -> None:
@@ -312,7 +312,7 @@ def test_amount_with_other_status(tmp_path: Path) -> None:
     set_row_status(ws, "APPLIED")
     before = snapshot(ws)
     with pytest.raises(UsageError):
-        transitions.set_status(ws, "j1", "REJECTED", "SGD 160000")
+        transitions.set_status(ws, "j1", "REJECTED", "EUR 60000")
     assert snapshot(ws) == before
 
 
@@ -453,7 +453,7 @@ def test_cmd_status_argument_rules(tmp_path: Path) -> None:
     with pytest.raises(UsageError):
         commands.cmd_status(ws, "j1", "INTERVIEW", None, False, "x")
     with pytest.raises(UsageError):
-        commands.cmd_status(ws, "j1", "INTERVIEW", "SGD 160000", False, None)
+        commands.cmd_status(ws, "j1", "INTERVIEW", "EUR 60000", False, None)
     assert snapshot(ws) == before
 
 

@@ -270,20 +270,20 @@ def test_kpi3_gap_without_arrow_ignored(ws: Path) -> None:
 
 
 def test_tc147_comp_uplift(ws: Path) -> None:
-    """TC-147 An SGD 150000 offer over a 100000-140000 baseline is 25.0%."""
-    set_compensation(ws, "SGD 100000-140000")
-    fb(ws, [(date(2026, 11, 1), jid(1), "offer", "SGD 150000")])
+    """TC-147 An EUR 150000 offer over a 100000-140000 baseline is 25.0%."""
+    set_compensation(ws, "EUR 100000-140000")
+    fb(ws, [(date(2026, 11, 1), jid(1), "offer", "EUR 150000")])
     assert line(ws, 4) == "KPI-4 Compensation uplift: 25.0% (n=1)"
 
 
 def test_kpi4_latest_offer_used(ws: Path) -> None:
     """The latest offer by date wins, even when it is written first."""
-    set_compensation(ws, "SGD 100000-140000")
+    set_compensation(ws, "EUR 100000-140000")
     fb(
         ws,
         [
-            (date(2026, 11, 10), jid(1), "offer", "SGD 150000"),
-            (date(2026, 11, 1), jid(2), "offer", "SGD 130000"),
+            (date(2026, 11, 10), jid(1), "offer", "EUR 150000"),
+            (date(2026, 11, 1), jid(2), "offer", "EUR 130000"),
         ],
     )
     assert line(ws, 4) == "KPI-4 Compensation uplift: 25.0% (n=2)"
@@ -291,12 +291,12 @@ def test_kpi4_latest_offer_used(ws: Path) -> None:
 
 def test_kpi4_same_date_last_row_wins(ws: Path) -> None:
     """Two offers on one date: the later file row is the latest offer."""
-    set_compensation(ws, "SGD 100000-140000")
+    set_compensation(ws, "EUR 100000-140000")
     fb(
         ws,
         [
-            (date(2026, 11, 1), jid(1), "offer", "SGD 108000"),
-            (date(2026, 11, 1), jid(2), "offer", "SGD 150000"),
+            (date(2026, 11, 1), jid(1), "offer", "EUR 108000"),
+            (date(2026, 11, 1), jid(2), "offer", "EUR 150000"),
         ],
     )
     assert line(ws, 4) == "KPI-4 Compensation uplift: 25.0% (n=2)"
@@ -304,19 +304,19 @@ def test_kpi4_same_date_last_row_wins(ws: Path) -> None:
 
 def test_kpi4_negative(ws: Path) -> None:
     """An offer below the midpoint prints a negative rate."""
-    set_compensation(ws, "SGD 100000-140000")
-    fb(ws, [(date(2026, 11, 1), jid(1), "offer", "SGD 108000")])
+    set_compensation(ws, "EUR 100000-140000")
+    fb(ws, [(date(2026, 11, 1), jid(1), "offer", "EUR 108000")])
     assert line(ws, 4) == "KPI-4 Compensation uplift: -10.0% (n=1)"
 
 
 @pytest.mark.parametrize(
     ("baseline", "detail"),
     [
-        (None, "SGD 150000"),
-        ("SGD 120000", "SGD 150000"),
-        ("SGD 100000-140000", "USD 150000"),
-        ("SGD 0-0", "SGD 150000"),
-        ("SGD 100000-140000", "SGD lots"),
+        (None, "EUR 150000"),
+        ("EUR 120000", "EUR 150000"),
+        ("EUR 100000-140000", "USD 150000"),
+        ("EUR 0-0", "EUR 150000"),
+        ("EUR 100000-140000", "EUR lots"),
     ],
 )
 def test_kpi4_bad_inputs(ws: Path, baseline: str | None, detail: str) -> None:
@@ -329,8 +329,8 @@ def test_kpi4_bad_inputs(ws: Path, baseline: str | None, detail: str) -> None:
 
 def test_kpi4_huge_amount(ws: Path) -> None:
     """A huge amount still formats as a finite percentage without raising."""
-    set_compensation(ws, "SGD 100000-140000")
-    fb(ws, [(date(2026, 11, 1), jid(1), "offer", "SGD 99999999999999999999")])
+    set_compensation(ws, "EUR 100000-140000")
+    fb(ws, [(date(2026, 11, 1), jid(1), "offer", "EUR 99999999999999999999")])
     text = line(ws, 4)
     assert text.startswith("KPI-4 Compensation uplift: ")
     assert "insufficient" not in text

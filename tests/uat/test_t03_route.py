@@ -16,9 +16,9 @@ BASELINE = {
     "Skills": "Python, SQL",
     "Values": "Learning",
     "Work style": "Remote-first",
-    "Constraints": "Singapore only",
-    "Current compensation": "SGD 120000-150000",
-    "Target compensation": "SGD 150000-180000",
+    "Constraints": "Berlin only",
+    "Current compensation": "EUR 120000-150000",
+    "Target compensation": "EUR 150000-180000",
     "Market comparison": "At median",
     "Skill gaps": "Spark",
     "SWOT": "Strong delivery",
@@ -44,7 +44,7 @@ def research_text(date_line: str = "Last refreshed: 2026-12-01", vendor: str = "
         f"# Market research\n\n{date_line}\n\n"
         "## Role benchmarks\n\nData Engineer, senior.\n\n"
         "## Skill demand\n\nSpark, Airflow.\n\n"
-        "## Compensation benchmarks\n\n- Data Engineer SGD 140000-170000 https://salaries.example/de\n\n"
+        "## Compensation benchmarks\n\n- Data Engineer EUR 140000-170000 https://salaries.example/de\n\n"
         "## Company dossiers\n\nAcme: fintech.\n\n"
         f"## Target companies\n\n| company | vendor | token |\n|---|---|---|\n| Acme | {vendor} | acme |\n"
     )

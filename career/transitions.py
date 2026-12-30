@@ -132,7 +132,7 @@ def set_status(ws: Path, id: str, status: str, amount: str | None = None) -> Non
     detail = ""
     if status == "OFFER":
         if amount is None or AMOUNT_RE.fullmatch(amount.strip()) is None:
-            raise UsageError('OFFER needs --amount <CUR> <n>, e.g. --amount "SGD 160000"')
+            raise UsageError('OFFER needs --amount <CUR> <n>, e.g. --amount "EUR 60000"')
         detail = amount.strip()
     elif amount is not None:
         raise UsageError("--amount is only allowed with OFFER")

@@ -107,7 +107,7 @@ def interviews(start: int, count: int, first: date) -> list[str]:
 def test_tc145_five_one_offer(tmp_path: Path) -> None:
     """TC-145 5 interviews, 1 offer, no review."""
     ws = init(tmp_path)
-    add(ws, interviews(0, 5, BASE) + [row(date(2026, 10, 20), "I-000", "offer", "SGD 150000")])
+    add(ws, interviews(0, 5, BASE) + [row(date(2026, 10, 20), "I-000", "offer", "EUR 150000")])
     assert kpi(tmp_path)[1] == "KPI-2 Interview-to-offer rate: 20.0% (n=5) (before review: none)"
 
 
@@ -121,7 +121,7 @@ def test_tc145_four_interviews(tmp_path: Path) -> None:
 def test_tc145_before_review(tmp_path: Path) -> None:
     """TC-145 rate before the latest review."""
     ws = init(tmp_path)
-    add(ws, interviews(0, 5, BASE) + [row(date(2026, 10, 20), "I-002", "offer", "SGD 150000")]
+    add(ws, interviews(0, 5, BASE) + [row(date(2026, 10, 20), "I-002", "offer", "EUR 150000")]
         + interviews(5, 5, date(2026, 11, 22)))
     path = ws / FEEDBACK
     path.write_text(path.read_text(encoding="utf-8") + "\n## Review 2026-11-20\n\n- note\n", encoding="utf-8")

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import re
+import sys
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
@@ -107,3 +108,21 @@ def read_text(path: str) -> str:
         return data.decode("utf-8-sig")
     except UnicodeDecodeError:
         raise UsageError(f"cannot read as text: {path}") from None
+
+
+def read_pasted() -> tuple[str, str]:
+    """Read the resume, then the job description, from standard input (UC-20 Paste)."""
+    sys.stdin.reconfigure(encoding="utf-8-sig", errors="replace")
+    texts: list[str] = []
+    for prompt, name in (("Paste your resume", "resume"), ("Paste the job description", "job description")):
+        print(f"{prompt}, then type END on its own line:", file=sys.stderr)
+        lines: list[str] = []
+        for line in sys.stdin:
+            if line.strip().upper() == "END":
+                break
+            lines.append(line)
+        text = "".join(lines)
+        if not text.strip():
+            raise UsageError(f"nothing was pasted: {name}")
+        texts.append(text)
+    return texts[0], texts[1]

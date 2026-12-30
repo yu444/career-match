@@ -133,7 +133,7 @@ def test_tc182_help_explains_every_argument(tmp_path: Path) -> None:
     for command in ("approve", "verify", "final", "applied", "status"):
         assert "career gate status" in help_text(command), command
     status = help_text("status")
-    for text in ("SGD 160000", "interview rounds are over", "could not answer"):
+    for text in ("EUR 60000", "interview rounds are over", "could not answer"):
         assert text in status, text
     assert "check draft <id>" in help_text("check")
 

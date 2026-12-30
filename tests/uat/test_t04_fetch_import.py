@@ -183,7 +183,7 @@ KEYS_ENV = {"ADZUNA_APP_ID": "T04SECRETID7", "ADZUNA_APP_KEY": "T04SECRETKEY7"}
 
 
 def adzuna(tmp_path: Path, base: str, **extra: str) -> subprocess.CompletedProcess:
-    return run(tmp_path, base, "fetch", "adzuna", "--what", "data", "--where", "Singapore", **extra)
+    return run(tmp_path, base, "fetch", "adzuna", "--what", "data", "--where", "Berlin", **extra)
 
 
 def test_tc70_adzuna_saves(tmp_path: Path, fixture_server: str, fixture_routes: Routes) -> None:

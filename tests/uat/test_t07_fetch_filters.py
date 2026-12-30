@@ -22,14 +22,14 @@ def gh(*jobs: tuple[int, str, str]) -> tuple[int, bytes]:
     return 200, json.dumps({"jobs": body, "meta": {}}).encode()
 
 
-THREE_CITIES = gh((1, "Engineer A", "Singapore"), (2, "Engineer B", "Sydney, Australia"), (3, "Engineer C", "New York"))
+THREE_CITIES = gh((1, "Engineer A", "Berlin"), (2, "Engineer B", "Sydney, Australia"), (3, "Engineer C", "New York"))
 
 
 def test_tc171_where_filter(tmp_path: Path, fixture_server: str, fixture_routes: Routes) -> None:
     """TC-171 --where keeps only postings whose location matches, case-insensitive."""
     ws = w1(tmp_path)
     fixture_routes.table[GH_ACME] = THREE_CITIES
-    result = run(tmp_path, fixture_server, "fetch", "ats", "--where", "singapore", "--where", "sydney")
+    result = run(tmp_path, fixture_server, "fetch", "ats", "--where", "berlin", "--where", "sydney")
     assert result.returncode == 0, result.stdout + result.stderr
     assert result.stdout.strip().endswith("saved 2, skipped 0, failed 0, filtered 1")
     assert [p.name for p in jds(ws, "greenhouse-acme-")] == ["greenhouse-acme-1.md", "greenhouse-acme-2.md"]
@@ -39,10 +39,10 @@ def test_tc172_what_filter(tmp_path: Path, fixture_server: str, fixture_routes: 
     """TC-172 --what keeps only postings whose title matches; combined with --where."""
     ws = w1(tmp_path)
     fixture_routes.table[GH_ACME] = gh(
-        (1, "Applied AI Engineer", "Singapore"), (2, "Account Executive", "Singapore"),
-        (3, "Forward Deployed Engineer", "Singapore"),
+        (1, "Applied AI Engineer", "Berlin"), (2, "Account Executive", "Berlin"),
+        (3, "Forward Deployed Engineer", "Berlin"),
     )
-    result = run(tmp_path, fixture_server, "fetch", "ats", "--where", "Singapore",
+    result = run(tmp_path, fixture_server, "fetch", "ats", "--where", "Berlin",
                  "--what", "ai engineer", "--what", "deployed")
     assert result.returncode == 0, result.stdout + result.stderr
     assert result.stdout.strip().endswith("saved 2, skipped 0, failed 0, filtered 1")
@@ -54,14 +54,14 @@ def test_tc173_secondary_locations(tmp_path: Path, fixture_server: str, fixture_
     ws = w1(tmp_path, table(("Lev Co", "lever", "levco"), ("Ash Co", "ashby", "ashco")))
     fixture_routes.table["/v0/postings/levco"] = (200, json.dumps([
         {"id": "lv1", "text": "Lever Role", "hostedUrl": "https://jobs.example/lv1", "descriptionPlain": "x",
-         "categories": {"location": "New York", "allLocations": ["New York", "Singapore"]}},
+         "categories": {"location": "New York", "allLocations": ["New York", "Berlin"]}},
     ]).encode())
     fixture_routes.table["/posting-api/job-board/ashco"] = (200, json.dumps({"jobs": [
         {"id": "as1", "title": "Ashby Role", "jobUrl": "https://jobs.example/as1", "descriptionPlain": "x",
-         "location": "San Francisco", "secondaryLocations": [{"location": "Singapore"}]},
+         "location": "San Francisco", "secondaryLocations": [{"location": "Berlin"}]},
         {"id": "as2", "title": "No Place", "jobUrl": "https://jobs.example/as2", "descriptionPlain": "x"},
     ]}).encode())
-    result = run(tmp_path, fixture_server, "fetch", "ats", "--where", "singapore")
+    result = run(tmp_path, fixture_server, "fetch", "ats", "--where", "berlin")
     assert result.returncode == 0, result.stdout + result.stderr
     assert result.stdout.strip().endswith("saved 2, skipped 0, failed 0, filtered 1")
     names = [p.name for p in jds(ws)]
@@ -73,7 +73,7 @@ def test_tc174_rerun_filtered_not_skipped(tmp_path: Path, fixture_server: str, f
     """TC-174 a filtered posting is never counted as skipped on a rerun."""
     w1(tmp_path)
     fixture_routes.table[GH_ACME] = THREE_CITIES
-    args = ("fetch", "ats", "--where", "singapore", "--where", "sydney")
+    args = ("fetch", "ats", "--where", "berlin", "--where", "sydney")
     assert run(tmp_path, fixture_server, *args).returncode == 0
     result = run(tmp_path, fixture_server, *args)
     assert result.returncode == 0, result.stdout + result.stderr

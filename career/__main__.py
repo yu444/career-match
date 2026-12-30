@@ -25,6 +25,9 @@ def _parser() -> argparse.ArgumentParser:
     match_cmd.add_argument("resume", nargs="?", help="your resume: plain text (.txt or .md) or Word (.docx)")
     match_cmd.add_argument("job", nargs="?", help="the job description: plain text or Word (.docx)")
     match_cmd.add_argument("--demo", action="store_true", help="show a sample result; takes no files")
+    match_cmd.add_argument(
+        "--paste", action="store_true", help="paste both texts here instead of files; type END after each"
+    )
     match_cmd.add_argument("--workspace", default=argparse.SUPPRESS)
     check = subcommands.add_parser("check", help="run a workspace content check")
     check.add_argument("name", choices=[*commands.CHECKS, "draft"])
@@ -43,7 +46,7 @@ def _parser() -> argparse.ArgumentParser:
     ats.add_argument("--workspace", default=argparse.SUPPRESS)
     adzuna = fetch_sources.add_parser("adzuna", help="fetch one Adzuna results page")
     adzuna.add_argument("--what", required=True, help="job title words, e.g. \"ai engineer\"")
-    adzuna.add_argument("--where", required=True, help="place, e.g. singapore")
+    adzuna.add_argument("--where", required=True, help="place, e.g. berlin")
     adzuna.add_argument("--workspace", default=argparse.SUPPRESS)
     import_cmd = subcommands.add_parser("import", help="import inbox job descriptions")
     import_cmd.add_argument("--workspace", default=argparse.SUPPRESS)
@@ -63,7 +66,7 @@ def _parser() -> argparse.ArgumentParser:
     status = subcommands.add_parser("status", help="change a row status or log an interview event")
     status.add_argument("id", help="the role id, first word of each line in: career gate status")
     status.add_argument("new_status", nargs="?", choices=["INTERVIEW", "OFFER", "REJECTED", "WITHDRAWN"])
-    status.add_argument("--amount", help="with OFFER: currency and amount, e.g. \"SGD 160000\"")
+    status.add_argument("--amount", help="with OFFER: currency and amount, e.g. \"EUR 60000\"")
     status.add_argument("--loop-finished", action="store_true", help="the interview rounds are over")
     status.add_argument("--note", help="an interview question you could not answer")
     status.add_argument("--workspace", default=argparse.SUPPRESS)
@@ -81,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_USAGE
     try:
         if args.command == "match":
-            return commands.cmd_match(args.resume, args.job, args.demo)
+            return commands.cmd_match(args.resume, args.job, args.demo, args.paste)
         workspace = ws_mod.resolve(args.workspace)
         if workspace.is_dir():
             ws_mod.clean_tmp(workspace)

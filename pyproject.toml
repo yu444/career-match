@@ -19,7 +19,7 @@ dev = [
 packages = ["career"]
 
 [tool.setuptools.package-data]
-career = ["slop_words.txt", "skills.txt", "demo_resume.txt", "demo_job.txt"]
+career = ["slop_words.txt", "skills.txt", "demo_resume.txt", "demo_job.txt", "web/match.html"]
 
 [tool.ruff]
 line-length = 120

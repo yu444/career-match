@@ -18,7 +18,7 @@ DEFAULT_TABLE = "| company | vendor | token |\n|---|---|---|\n| Acme | greenhous
 def research(
     date_line: str | None = "Last refreshed: 2026-12-01",
     sections: tuple[str, ...] = RESEARCH_SECTIONS,
-    bullet: str = "- Data Engineer SGD 140000-170000 https://salaries.example/de",
+    bullet: str = "- Data Engineer EUR 140000-170000 https://salaries.example/de",
     table: str = DEFAULT_TABLE,
 ) -> str:
     lines = ["# Market research", ""]
@@ -120,7 +120,7 @@ def test_tc53_each_section_missing(tmp_path: Path, missing: str) -> None:
 
 def test_tc54_bullet_errors(tmp_path: Path) -> None:
     """TC-54 one bullet lacks a URL and another lacks a range."""
-    bullet_a = "- Data Engineer SGD 140000-170000"
+    bullet_a = "- Data Engineer EUR 140000-170000"
     bullet_b = "- Data Scientist https://salaries.example/ds"
     text = research(bullet=f"{bullet_a}\n{bullet_b}")
     ws = w1(tmp_path, bullet=f"{bullet_a}\n{bullet_b}")

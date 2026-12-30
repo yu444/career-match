@@ -16,9 +16,9 @@ BASELINE = {
     "Skills": "Python, SQL",
     "Values": "Learning",
     "Work style": "Structured",
-    "Constraints": "Singapore",
-    "Current compensation": "SGD 120000-150000",
-    "Target compensation": "SGD 150000-180000",
+    "Constraints": "Berlin",
+    "Current compensation": "EUR 120000-150000",
+    "Target compensation": "EUR 150000-180000",
     "Market comparison": "Market pays more",
     "Skill gaps": "System design",
     "SWOT": "Strong delivery",
@@ -43,7 +43,7 @@ MARKET = (
     "Last refreshed: 2026-12-01\n"
     "\n"
     "## Role benchmarks\n"
-    "- Data Engineer: SGD 120000-150000 https://example.com/bench\n"
+    "- Data Engineer: EUR 120000-150000 https://example.com/bench\n"
     "\n"
     "## Target companies\n"
     "Acme greenhouse acme\n"
@@ -104,7 +104,7 @@ def prep_with_dossier(omit: str | None = None) -> str:
     return "\n".join(parts)
 
 
-def offer_text(omit: str | None = None, counter: str = "SGD 170000-185000") -> str:
+def offer_text(omit: str | None = None, counter: str = "EUR 170000-185000") -> str:
     entries = [
         ("Versus baseline", "Better pay."),
         ("Versus benchmarks", "Above median."),
@@ -247,7 +247,7 @@ def test_pii_scans_csv_as_text_and_any_suffix_case(tmp_path: Path, capsys: pytes
 
 def test_pii_compensation_in_state_file(tmp_path: Path) -> None:
     ws = w1(tmp_path)
-    write(ws, "01_state_and_roadmap.md", state_text().replace("SGD 120000-150000", "SGD 130000"))
+    write(ws, "01_state_and_roadmap.md", state_text().replace("EUR 120000-150000", "EUR 130000"))
     errors = [error for error in checks.check_pii(ws) if "### Current compensation must be a range" in error]
     assert len(errors) == 1
 
@@ -344,20 +344,20 @@ def test_tc_49_trajectory_values(tmp_path: Path, capsys: pytest.CaptureFixture[s
 def test_tc_50_target_compensation(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """TC-50 Target compensation must be a range."""
     ws = w1(tmp_path / "bad")
-    write(ws, "01_state_and_roadmap.md", state_text().replace("SGD 150000-180000", "lots"))
+    write(ws, "01_state_and_roadmap.md", state_text().replace("EUR 150000-180000", "lots"))
     code, out = check(ws, "state", capsys)
     assert code == 1
     assert "### Target compensation must be a range" in out
 
     ws = w1(tmp_path / "good")
-    write(ws, "01_state_and_roadmap.md", state_text().replace("SGD 150000-180000", "SGD 150000-180000"))
+    write(ws, "01_state_and_roadmap.md", state_text().replace("EUR 150000-180000", "EUR 150000-180000"))
     assert check(ws, "state", capsys)[0] == 0
 
 
 def test_tc_163_state_dedupes_compensation(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """TC-163 the current-compensation error appears exactly once."""
     ws = w1(tmp_path)
-    write(ws, "01_state_and_roadmap.md", state_text().replace("SGD 120000-150000", "SGD 130000"))
+    write(ws, "01_state_and_roadmap.md", state_text().replace("EUR 120000-150000", "EUR 130000"))
     code, out = check(ws, "state", capsys)
     assert code == 1
     lines = [line for line in out.splitlines() if "### Current compensation" in line]
@@ -635,7 +635,7 @@ def test_tc_140_counter_offer_needs_range(tmp_path: Path, capsys: pytest.Capture
 
     ws = w1(tmp_path / "good")
     set_row(ws, status="OFFER")
-    write(ws, "05_interview_prep.md", offer_text(counter="SGD 170000-185000 because scope"))
+    write(ws, "05_interview_prep.md", offer_text(counter="EUR 170000-185000 because scope"))
     assert check(ws, "offer", capsys)[0] == 0
 
 

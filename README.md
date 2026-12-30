@@ -1,6 +1,20 @@
 # Which of a job's skills does your resume name?
 
-Try it in two minutes. You need Python 3.12. No account, nothing is uploaded.
+Paste your resume and a job ad, and see the skills you have and the ones you miss. Free, no account, and your text
+stays on your device.
+
+**First steps**
+
+1. Open **https://yu444.github.io/career-match/** on your phone or computer. Nothing to download or install.
+2. Or keep a copy: on this GitHub page choose **Code**, then **Download ZIP**, unzip it and double-click
+   `career/web/match.html`.
+3. Tap **Try a sample**, then paste your own resume and a job ad.
+
+<img src="screenshot.png" width="320" alt="A sample result: 57%, 4 of 7 skills, chips for skills you have and skills missing">
+
+## Or use it in a terminal
+
+You need Python 3.12.
 
 Download it with git:
 
@@ -15,6 +29,7 @@ Or without git: on the GitHub page choose **Code**, then **Download ZIP**, unzip
 python -m pip install .
 python -m career match --demo              # a sample result
 python -m career match resume.txt job.txt  # your own: plain text or Word (.docx)
+python -m career match --paste             # no files: paste both texts, END after each
 ```
 
 On Windows, write `py -3.12` instead of `python`. The demo prints:

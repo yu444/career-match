@@ -18,9 +18,9 @@ BASELINE = {
     "Skills": "Python, SQL",
     "Values": "Learning",
     "Work style": "Remote-first",
-    "Constraints": "Singapore only",
-    "Current compensation": "SGD 120000-150000",
-    "Target compensation": "SGD 150000-180000",
+    "Constraints": "Berlin only",
+    "Current compensation": "EUR 120000-150000",
+    "Target compensation": "EUR 150000-180000",
     "Market comparison": "At median",
     "Skill gaps": "Spark",
     "SWOT": "Strong delivery",
@@ -88,7 +88,7 @@ def w1(tmp_path: Path) -> Path:
     (ws / "04_master_evidence.md").write_text(EVIDENCE, encoding="utf-8")
     (ws / "02_market_research.md").write_text(
         "# Market research\n\nLast refreshed: 2026-12-01\n\n## Companies\n\n- Acme greenhouse acme\n\n"
-        "## Benchmarks\n\n- Data Engineer SGD 140000-170000 https://salaries.example/de\n",
+        "## Benchmarks\n\n- Data Engineer EUR 140000-170000 https://salaries.example/de\n",
         encoding="utf-8",
     )
     write_csv(ws, csv_row())
@@ -153,7 +153,7 @@ At median
 Scope growth
 
 ### Counter-offer
-SGD 170000-185000 because of market data
+EUR 170000-185000 because of market data
 
 ### Likely pushback
 Budget band
@@ -258,7 +258,7 @@ def test_tc_43_current_compensation_must_be_range(tmp_path: Path, _) -> None:
     """TC-43 current compensation must be range"""
     ws = w1(tmp_path)
     state = ws / "01_state_and_roadmap.md"
-    state.write_text(state_text({**BASELINE, "Current compensation": "SGD 130000"}), encoding="utf-8")
+    state.write_text(state_text({**BASELINE, "Current compensation": "EUR 130000"}), encoding="utf-8")
     result = check(tmp_path, "pii")
     assert result.returncode == 1
     assert "### Current compensation must be a range" in result.stdout

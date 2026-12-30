@@ -16,7 +16,8 @@ DEMO_JOB_TEXT = "We need Python, SQL, Docker, Kubernetes, AWS, React and Git.\n"
 RESULT = "match: 4/7 skills (57%)\nhave: Python, SQL, Docker, Git\nmissing: Kubernetes, AWS, React.js\n"
 DEMO_TAKES_NO_FILES = "match --demo takes no files. For your own files: career match <resume> <job>\n"
 NEEDS_TWO_FILES = (
-    "match needs two files: career match <resume> <job>. To see a sample: career match --demo\n"
+    "match needs two files: career match <resume> <job>. "
+    "To paste the texts instead: career match --paste. To see a sample: career match --demo\n"
 )
 
 

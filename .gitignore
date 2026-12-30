@@ -1,4 +1,4 @@
-# software factory runtime
+# local runtime files
 .factory/
 # e2e artifacts
 test-results/

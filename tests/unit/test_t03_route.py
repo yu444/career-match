@@ -16,9 +16,9 @@ BASELINE = {
     "Skills": "Python, SQL",
     "Values": "Learning",
     "Work style": "Structured",
-    "Constraints": "Singapore",
-    "Current compensation": "SGD 120000-150000",
-    "Target compensation": "SGD 150000-180000",
+    "Constraints": "Berlin",
+    "Current compensation": "EUR 120000-150000",
+    "Target compensation": "EUR 150000-180000",
     "Market comparison": "Market pays more",
     "Skill gaps": "System design",
     "SWOT": "Strong delivery",
@@ -49,7 +49,7 @@ def research(
     for name in sections:
         lines.extend([f"## {name}", ""])
         if name == "Compensation benchmarks":
-            lines.extend(["- Data Engineer SGD 140000-170000 https://salaries.example/de", ""])
+            lines.extend(["- Data Engineer EUR 140000-170000 https://salaries.example/de", ""])
         elif name == "Target companies":
             lines.extend(["| company | vendor | token |", "|---|---|---|", "| Acme | greenhouse | acme |", ""])
         else:

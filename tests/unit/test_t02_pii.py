@@ -47,7 +47,7 @@ def test_scan_never_returns_value(text: str) -> None:
     "text",
     [
         "2026-12-07",
-        "SGD 120000-150000",
+        "EUR 120000-150000",
         "6000-7000",
         "12.3",
         "Cut build time from 40 min to 12 min",
@@ -84,11 +84,11 @@ def test_scan_patterns_are_case_sensitive_except_home_address() -> None:
 
 def test_check_compensation() -> None:
     assert pii.check_compensation("# State\n\n## Baseline\n") == []
-    assert pii.check_compensation("## Baseline\n\n### Current compensation\n\nSGD 130000\n") == [
+    assert pii.check_compensation("## Baseline\n\n### Current compensation\n\nEUR 130000\n") == [
         (3, "### Current compensation")
     ]
-    assert pii.check_compensation("### Current compensation\n\nSGD 120000-150000\n") == []
+    assert pii.check_compensation("### Current compensation\n\nEUR 120000-150000\n") == []
     assert pii.check_compensation("### Current compensation\n") == [(1, "### Current compensation")]
-    assert pii.check_compensation("### Current compensation\n\n<!-- SGD 120000-150000 -->\n") == [
+    assert pii.check_compensation("### Current compensation\n\n<!-- EUR 120000-150000 -->\n") == [
         (1, "### Current compensation")
     ]

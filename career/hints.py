@@ -44,7 +44,7 @@ _ROW: dict[str, str] = {
     "APPROVED": "{id} is approved. Check its drafts with: career check draft {id}, then: career verify {id}",
     "VERIFIED": "{id} is verified. Run career final {id}, submit it yourself, then: career applied {id}",
     "APPLIED": "{id} is applied. When you hear back: career status {id} INTERVIEW (or REJECTED)",
-    "INTERVIEW": '{id} is at interview. Then: career status {id} OFFER --amount "SGD 160000" (or REJECTED)',
+    "INTERVIEW": '{id} is at interview. Then: career status {id} OFFER --amount "EUR 60000" (or REJECTED)',
     "OFFER": "{id} has an offer. Ask the agent for the offer notes (career next).",
     "REJECTED": "{id} is closed (rejected).",
     "WITHDRAWN": "{id} is closed (withdrawn).",
