@@ -1,11 +1,20 @@
 # Which of a job's skills does your resume name?
 
-Try it in two minutes. You need Python 3.12 and a copy of this folder. No account, nothing is uploaded.
+Try it in two minutes. You need Python 3.12. No account, nothing is uploaded.
+
+Download it with git:
+
+```sh
+git clone https://github.com/yu444/career-match.git
+cd career-match
+```
+
+Or without git: on the GitHub page choose **Code**, then **Download ZIP**, unzip it and open a terminal in that folder.
 
 ```sh
 python -m pip install .
 python -m career match --demo              # a sample result
-python -m career match resume.txt job.txt  # your own: save both as plain text first
+python -m career match resume.txt job.txt  # your own: plain text or Word (.docx)
 ```
 
 On Windows, write `py -3.12` instead of `python`. The demo prints:
@@ -18,6 +27,9 @@ missing: Kubernetes, AWS, React.js
 
 It counts skill words from a fixed list (`career/skills.txt`). It does not judge how well you fit the job.
 Add a missing skill to your resume only if you really have it.
+
+A skill missed or wrong? Tell us at https://github.com/yu444/career-match/issues (a public page, needs a GitHub
+account: do not paste your resume there).
 
 ## The rest of the tool
 

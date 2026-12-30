@@ -61,7 +61,13 @@ def row_hint(id: str, status: str) -> None:
 def usage_hint(message: str) -> None:
     """Add the way forward to a usage error about an unknown id or a wrong row status."""
     if message.startswith("cannot read as text:"):
-        hint("save the file as plain text (.txt) first, then run this again. PDF and Word files cannot be read")
+        hint(
+            "save the file as plain text (.txt) or Word (.docx) first, then run this again. "
+            "PDF and old .doc files cannot be read"
+        )
+        return
+    if message.startswith("cannot read as Word:"):
+        hint("open the file in Word and save it again, or save it as plain text (.txt), then run this again")
         return
     if message.startswith("unknown id:"):
         hint("list the ids with: career gate status (all rows are in 03_opportunities.csv)")

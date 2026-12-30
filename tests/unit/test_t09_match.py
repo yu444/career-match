@@ -203,7 +203,7 @@ def test_empty_job_file(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     assert code == 0
     assert out == "match: no listed skills found in the job description\n"
     lines = err.splitlines()
-    assert len(lines) == 3
+    assert len(lines) == 4
     assert all(line.startswith("hint: ") for line in lines)
 
 
@@ -295,7 +295,7 @@ def test_agent_gets_no_hint(tmp_path: Path, capsys: pytest.CaptureFixture[str], 
 
 
 def test_result_hints(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """A good run prints the three result hints."""
+    """A good run prints the four result hints."""
     resume = _write(tmp_path / "r.txt", "Python")
     job = _write(tmp_path / "j.txt", "Python SQL")
     code, _, err = _run(capsys, ["match", resume, job])

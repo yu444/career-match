@@ -35,10 +35,12 @@ BANNED_OS_NAMES = frozenset({"system", "popen"})
 ALLOWED_HOSTS = frozenset(
     {"boards-api.greenhouse.io", "api.lever.co", "api.ashbyhq.com", "api.adzuna.com", "127.0.0.1"}
 )
+# UC-20 prints this link for a person to read; no code fetches it.
+FEEDBACK_URL = "https://github.com/yu444/career-match/issues"
 EXPECTED_COMMANDS = frozenset(
     {"init", "check", "next", "targets", "fetch", "import", "gate", "approve", "verify", "final", "applied", "status", "kpi", "match"}
 )
-FILE_EXTENSIONS = frozenset({"md", "py", "txt", "csv", "json", "toml", "cfg", "ini", "yml", "yaml", "html", "log"})
+FILE_EXTENSIONS = frozenset({"md", "py", "txt", "csv", "json", "toml", "cfg", "ini", "yml", "yaml", "html", "log", "xml"})
 
 URL_HOST_RE = re.compile(r"://([A-Za-z0-9.-]+)")
 DOTTED_RE = re.compile(r"(?<![A-Za-z0-9_.-])[a-z0-9-]+(?:\.[a-z0-9-]+)+(?![A-Za-z0-9_.-])")
@@ -202,10 +204,14 @@ def test_host_scanner_detects() -> None:
 
 
 def test_tc151_only_allowed_hosts() -> None:
-    """TC-151 Every host in a career string or comment is an allow-listed host."""
+    """TC-151 Every host in a career string or comment is allow-listed, except the UC-20 link in commands.py."""
     found: set[str] = set()
     for path in CAREER.rglob("*.py"):
-        found |= host_candidates(_strings_and_comments(path))
+        text = _strings_and_comments(path)
+        if path == CAREER / "commands.py":
+            assert text.count(FEEDBACK_URL) == 1
+            text = text.replace(FEEDBACK_URL + " ", "")
+        found |= host_candidates(text)
     assert found <= ALLOWED_HOSTS, found - ALLOWED_HOSTS
 
 

@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import io
 import re
+import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 from career import UsageError
+
+DOCX_LIMIT = 10 * 1024 * 1024  # largest unpacked size, in bytes, that is read
+
+_DOCX_CHARS: dict[str, str] = {"tab": "\t", "ptab": "\t", "br": "\n", "cr": "\n", "noBreakHyphen": "-"}
 
 SKILLS_FILE: Path = Path(__file__).with_name("skills.txt")
 DEMO_RESUME: Path = Path(__file__).with_name("demo_resume.txt")
@@ -45,12 +52,55 @@ def find(text: str, skills: list[list[str]]) -> list[str]:
     return [name for _, name in hits]
 
 
+class _WordText:
+    """XML parser target that collects a Word document's visible text."""
+
+    def __init__(self) -> None:
+        self.parts: list[str] = []
+        self.in_text = False
+
+    def doctype(self, name: str, pubid: str | None, system: str | None) -> None:
+        raise ValueError("DOCTYPE is not allowed")
+
+    def start(self, tag: str, attrs: dict[str, str]) -> None:
+        name = tag.rpartition("}")[2]
+        self.in_text = name == "t"
+        self.parts.append("\n" if name == "p" else _DOCX_CHARS.get(name, ""))
+
+    def end(self, tag: str) -> None:
+        self.in_text = False
+        if tag.rpartition("}")[2] == "p":
+            self.parts.append("\n")
+
+    def data(self, text: str) -> None:
+        if self.in_text:
+            self.parts.append(text)
+
+    def close(self) -> str:
+        return "".join(self.parts)
+
+
+def _docx_text(data: bytes) -> str:
+    """Return the text of a .docx file's main part; any exception means it is not readable."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive, archive.open("word/document.xml") as part:
+        xml = part.read(DOCX_LIMIT + 1)
+    if len(xml) > DOCX_LIMIT:
+        raise ValueError("document is too large")
+    return ElementTree.fromstring(xml, parser=ElementTree.XMLParser(target=_WordText()))
+
+
 def read_text(path: str) -> str:
-    """Read a file as UTF-8 text, dropping a BOM; raise UsageError when it is not plain text."""
+    """Read a file as UTF-8 text or as a Word document; raise UsageError when it cannot be read."""
     try:
         data = Path(path).read_bytes()
     except OSError:
         raise UsageError(f"cannot read as text: {path}") from None
+    if path.lower().endswith(".docx"):
+        # Broad on purpose: damaged zips and XML raise many different exception types, and none may escape.
+        try:
+            return _docx_text(data)
+        except Exception:
+            raise UsageError(f"cannot read as Word: {path}") from None
     if b"\x00" in data:
         raise UsageError(f"cannot read as text: {path}") from None
     try:

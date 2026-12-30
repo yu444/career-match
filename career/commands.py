@@ -302,5 +302,9 @@ def cmd_match(resume: str | None, job: str | None, demo: bool = False) -> int:
         hints.hint("this was sample data. For your own files: career match <resume> <job>")
     hints.hint("this counts only skill words from a fixed list. It does not measure how well you fit the job")
     hints.hint("add a missing skill to your resume only if you really have it")
+    hints.hint(
+        "a skill missed or wrong? Tell us at https://github.com/yu444/career-match/issues "
+        "(a public page: do not paste your resume there)"
+    )
     hints.hint("for the full workflow, start with: career init")
     return 0

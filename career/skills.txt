@@ -100,3 +100,40 @@ Photoshop
 Salesforce
 Google Analytics
 SEO|Search engine optimization|Search engine optimisation
+
+# Accounts and finance
+Accounts payable
+Accounts receivable
+Bank reconciliation
+Bookkeeping
+~GST|=GST
+~Xero|=Xero
+~SAP|=SAP
+Month-end closing|Month end closing
+
+# Marketing and content
+Social media
+Content writing
+Copywriting
+~Canva|=Canva
+Email marketing|Email campaigns
+
+# Office and administration
+Data entry
+Microsoft Office|MS Office
+Microsoft PowerPoint|MS PowerPoint|PowerPoint
+Calendar management
+Minute taking
+
+# Teaching
+Lesson planning
+Classroom management
+Curriculum design|Curriculum development
+Parent communication
+
+# Nursing and care
+Patient care
+Medication administration
+Wound care|Wound dressing
+~BCLS|=BCLS|Basic Cardiac Life Support
+Infection control

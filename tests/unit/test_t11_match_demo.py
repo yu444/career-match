@@ -66,11 +66,11 @@ def test_demo_result(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_demo_hints(capsys: pytest.CaptureFixture[str]) -> None:
-    """match --demo prints four hints, the first about the sample and the last about career init."""
+    """match --demo prints five hints, the first about the sample and the last about career init."""
     code, _, err = _run(capsys, ["match", "--demo"])
     assert code == 0
     lines = err.splitlines()
-    assert len(lines) == 4
+    assert len(lines) == 5
     assert all(line.startswith("hint: ") for line in lines)
     assert "sample data" in lines[0]
     assert "career match <resume> <job>" in lines[0]
@@ -185,13 +185,13 @@ def test_own_files_give_no_demo_hint(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """A normal match run prints three hints and no sample-data hint."""
+    """A normal match run prints four hints and no sample-data hint."""
     r = _write(tmp_path / "r.txt", "Python")
     j = _write(tmp_path / "j.txt", "Python SQL")
     code, _, err = _run(capsys, ["match", r, j])
     assert code == 0
     lines = err.splitlines()
-    assert len(lines) == 3
+    assert len(lines) == 4
     assert all(line.startswith("hint: ") for line in lines)
     assert "sample data" not in err
 
