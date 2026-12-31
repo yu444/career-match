@@ -1,6 +1,6 @@
 # Skills that `career match` looks for (UC-20): display name, then optional aliases, separated by |
 # =Word matches only that exact capitalisation. ~Name is a display name only and is never matched.
-# Do not add a word that is also ordinary English without = (React, Swift, Bash, Excel). Never add Go, R or Spark on their own.
+# Do not add a word that is also ordinary English without = (React, Swift, Bash, Excel, Spark). Never add Go or R on their own.
 
 # Languages
 Python
@@ -63,11 +63,15 @@ MongoDB
 Redis
 Elasticsearch
 Kafka
-Apache Spark|PySpark
-Apache Airflow
+Apache Spark|PySpark|=Spark
+Apache Airflow|=Airflow
 BigQuery
 Databricks
+~Snowflake|=Snowflake
+~dbt|=dbt
+~Looker|=Looker
 NumPy
+~pandas|=pandas
 PyTorch
 TensorFlow
 scikit-learn|sklearn

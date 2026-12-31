@@ -19,6 +19,16 @@ SKILLS_FILE: Path = Path(__file__).with_name("skills.txt")
 DEMO_RESUME: Path = Path(__file__).with_name("demo_resume.txt")
 DEMO_JOB: Path = Path(__file__).with_name("demo_job.txt")
 
+# What must not follow an exact-case field (UC-20); the phone page holds the same rules.
+_PANDA = r"\s+(?:(?:at|in)\s+(?:the\s+|a\s+)?(?:zoo|wild)|eat|eats|eating|and\s+bamboo)(?![^\W_])"
+_NOT_AFTER: dict[str, str] = {
+    "=Excel": r"\s+(?:in|at)(?![^\W_])",
+    "=Spark": r"\s+(?:the|your|interest|joy|curiosity|creativity|ideas|conversations?|a\s+(?:conversation|love|passion))"
+    r"(?![^\W_])",
+    "=Looker": r"-on(?![^\W_])",
+    "=pandas": _PANDA,
+}
+
 
 def load_skills() -> list[list[str]]:
     """Return one ``[display name, *aliases]`` per skill, in file order; fields keep their ``=`` and ``~`` markers."""
@@ -36,7 +46,9 @@ def _field_pattern(field: str) -> str:
     words = r"\s+".join(map(re.escape, field.removeprefix("=").split()))
     if not field.startswith("="):
         return words
-    tail = r"(?!\s+(?:in|at)(?![^\W_]))" if field == "=Excel" else ""
+    tail = f"(?!{_NOT_AFTER[field]})" if field in _NOT_AFTER else ""
+    if field == "=pandas":  # the library is also written with a capital, as at the start of a line
+        words = "[Pp]andas"
     return f"(?-i:{words}){tail}"
 
 

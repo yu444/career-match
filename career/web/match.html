@@ -41,6 +41,7 @@
   .miss { background: var(--miss); color: var(--on-miss); }
   .rows li { padding: .75rem 0; border-top: 1px solid var(--line); }
   .rows p { margin: .25rem 0 0; }
+  a { color: var(--main); overflow-wrap: anywhere; }
   @media (min-width: 800px) {
     body { max-width: 64rem; padding: 2rem; }
     .boxes { grid-template-columns: 1fr 1fr; }
@@ -71,6 +72,7 @@
 <div id="result" role="status"></div>
 <p>This counts only skill words from a fixed list. It does not measure how well you fit the job.</p>
 <p>Add a missing skill to your resume only if you really have it.</p>
+<p>A skill missed or wrong? Report it at <a href="https://github.com/yu444/career-match/issues">github.com/yu444/career-match/issues</a> (a public page: do not paste your resume there).</p>
 </main>
 <script id="core">
 const SKILLS = [
@@ -128,11 +130,15 @@ const SKILLS = [
   ["Redis"],
   ["Elasticsearch"],
   ["Kafka"],
-  ["Apache Spark", "PySpark"],
-  ["Apache Airflow"],
+  ["Apache Spark", "PySpark", "=Spark"],
+  ["Apache Airflow", "=Airflow"],
   ["BigQuery"],
   ["Databricks"],
+  ["~Snowflake", "=Snowflake"],
+  ["~dbt", "=dbt"],
+  ["~Looker", "=Looker"],
   ["NumPy"],
+  ["~pandas", "=pandas"],
   ["PyTorch"],
   ["TensorFlow"],
   ["scikit-learn", "sklearn"],
@@ -197,13 +203,26 @@ const SAMPLE_JOB = "We need Python, SQL, Docker, Kubernetes, AWS, React and Git.
 const LETTER = "\\p{L}\\p{N}";
 const SPACE = "[\\t-\\r\\x1c-\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]";
 
+// What must not follow an exact-case field (UC-20), in any case, as career/match.py.
+function anyCase(source) {
+  return source.replace(/\\s|[a-z]/g, (c) => c === "\\s" ? SPACE
+    : c === "i" ? "[iI\u0130\u0131]" : `[${c}${c.toUpperCase()}]`);
+}
+const PANDA = "\\s+(?:(?:at|in)\\s+(?:the\\s+|a\\s+)?(?:zoo|wild)|eat|eats|eating|and\\s+bamboo)";
+const NOT_AFTER = {
+  "=Excel": "\\s+(?:in|at)",
+  "=Spark": "\\s+(?:the|your|interest|joy|curiosity|creativity|ideas|conversations?|a\\s+(?:conversation|love|passion))",
+  "=Looker": "-on",
+  "=pandas": PANDA,
+};
+
 function fieldRegex(field) {
   const exact = field.startsWith("=");
   let words = field.replace(/^=/, "").split(" ")
     .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(SPACE + "+");
   if (!exact) words = words.replace(/i/gi, "[i\u0130\u0131]");
-  const tail = field === "=Excel"
-    ? `(?!${SPACE}+(?:[iI\u0130\u0131][nN]|[aA][tT])(?![${LETTER}]))` : "";
+  if (field === "=pandas") words = "[Pp]andas";  // also written with a capital
+  const tail = field in NOT_AFTER ? `(?!${anyCase(NOT_AFTER[field])}(?![${LETTER}]))` : "";
   return new RegExp(`(^|[^${LETTER}+#.])${words}${tail}(?![${LETTER}+#]|\\.[${LETTER}])`, exact ? "u" : "iu");
 }
 

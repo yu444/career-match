@@ -34,6 +34,8 @@ FORBIDDEN = (
     "http:", "https:", "src=", "href=", "fetch(", "XMLHttpRequest", "WebSocket", "sendBeacon",
     "localStorage", "sessionStorage", "document.cookie", "innerHTML",
 )
+# UC-21 Feedback link: the only link the page may hold, excepted once from the scan.
+FEEDBACK_LINK = '<a href="https://github.com/yu444/career-match/issues">'
 NOTES = (
     "This counts only skill words from a fixed list. It does not measure how well you fit the job.",
     "Add a missing skill to your resume only if you really have it.",
@@ -135,4 +137,5 @@ def test_tc196_page_content_and_no_network_or_storage() -> None:
         assert note in paragraphs
     assert EMPTY_MESSAGE in page
 
-    assert [token for token in FORBIDDEN if token in page] == []
+    scanned = page.replace(FEEDBACK_LINK, "", 1)
+    assert [token for token in FORBIDDEN if token in scanned] == []

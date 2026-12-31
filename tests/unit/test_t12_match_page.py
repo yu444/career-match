@@ -87,6 +87,8 @@ FORBIDDEN_TOKENS = [
     "document.cookie",
     "innerHTML",
 ]
+# UC-21 Feedback link: the only link the page may hold, excepted once from the scan below.
+FEEDBACK_LINK = '<a href="https://github.com/yu444/career-match/issues">'
 
 
 @pytest.fixture(autouse=True)
@@ -257,7 +259,7 @@ def test_percent_rounds_down() -> None:
 @pytest.mark.parametrize("token", FORBIDDEN_TOKENS)
 def test_page_holds_no_network_or_storage(token: str) -> None:
     """The page holds none of the forbidden network or storage tokens."""
-    assert token not in _page_text()
+    assert token not in _page_text().replace(FEEDBACK_LINK, "", 1)
 
 
 def test_page_blocks_network_loads() -> None:
